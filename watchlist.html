@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Watchlist</title>
+<link rel="stylesheet" href="anime.css">
+</head>
+<body>
+
+<h1>Your Watchlist</h1>
+<div id="watchlist"></div>
+<button onclick="goBack()">Back</button>
+
+<script>
+let list = JSON.parse(localStorage.getItem("watchlistData")) || [];
+const div = document.getElementById("watchlist");
+
+function saveList() {
+    localStorage.setItem("watchlistData", JSON.stringify(list));
+}
+
+function renderList(){
+    div.innerHTML = "";
+
+    list.forEach((a, index) => {
+        let item = document.createElement("div");
+        item.className = "item";
+
+        item.innerHTML = `
+        <img src="${a.image}" width="120"><br>
+        <b>${a.title}</b><br><br>
+
+        Watched episodes: ${a.watched.join(', ') || "None"}<br>
+        Reviews: ${a.reviews.map(r=>r.text + '('+r.rating+')').join(', ') || "None"}<br><br>
+
+        <button onclick="showForm(${index})">Update</button>
+        <button onclick="deleteItem(${index})">Delete</button>
+
+        <div id="form${index}" style="display:none; margin-top:10px; border-top:1px solid #555; padding-top:10px;">
+            <input type="number" id="ep${index}" placeholder="Episode watched"><br><br>
+
+            <textarea id="rv${index}" placeholder="Write review..."></textarea><br><br>
+
+            <select id="rt${index}">
+                <option value="">Rate</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select><br><br>
+
+            <button onclick="saveUpdate(${index})">Save Update</button>
+        </div>
+        `;
+
+        div.appendChild(item);
+    });
+}
+
+renderList();
+
+function showForm(i){
+    document.getElementById("form"+i).style.display = "block";
+}
+
+function saveUpdate(i){
+    let ep = document.getElementById("ep"+i).value;
+    let rv = document.getElementById("rv"+i).value;
+    let rt = document.getElementById("rt"+i).value;
+
+    if(ep){
+        list[i].watched.push(ep);
+    }
+    if(rv && rt){
+        list[i].reviews.push({text: rv, rating: rt});
+    }
+
+    saveList();
+    renderList();
+}
+
+function deleteItem(i){
+    if(confirm("Remove this anime from watchlist?")){
+        list.splice(i, 1);
+        saveList();
+        renderList();
+        alert('success delete from watchlist')
+
+    }
+}
+
+function goBack(){
+    window.location = "homepage.html";
+}
+</script>
+
+</body>
+</html>

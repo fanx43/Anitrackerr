@@ -1,0 +1,40 @@
+<!DOCTYPE html> 
+<html>
+<head>
+<title>Anime/Manga Tracker</title>
+<link rel="stylesheet" href="anime.css">
+</head>
+
+<body>
+<h1>AniTracker</h1>
+<p class="text">
+    AniTracker is anime website for beginner that want to dive deeply in anime world.
+    Explore thousands of anime titles, track your favorites, manage your watchlist, 
+    and discover character information. Search anything and dive into the anime world!
+</p>
+
+<select id="typeSelect">
+    <option value="anime">Anime</option>
+    <option value="manga">Manga</option>
+</select>
+
+<input id="searchInput" placeholder="Search (ex: Naruto)">
+<button id="searchBtn">Search</button><br><br>
+
+<button onclick="goWatchlist()">Go to Watchlist</button>
+<br><br>
+
+<div id="main">
+    <div id="results"></div>
+</div>
+
+<script src="page.js"></script>
+
+<script>
+function goWatchlist(){
+    window.location = "watchlist.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Details</title>
+<link rel="stylesheet" href="anime.css">
+</head>
+
+<body>
+    <div id="details"></div>
+    <button onclick="goBack()">Back</button>
+
+<!-- Get detail information about selected anime -->
+
+<script>
+    const id = localStorage.getItem('selectedId')
+    const type = localStorage.getItem('selectedType')
+    const details = document.getElementById('details')
+
+fetch('https://api.jikan.moe/v4/'+type+'/'+id+'')
+    .then(res=>res.json())
+    .then(data=>{
+        const d = data.data
+        console.log (data)
+
+        let additionalDetails = '';
+
+        if (type === 'anime') {
+            additionalDetails = `
+                <p><b>Producers:</b> ${d.producers.map(p=>p.name).join(', ') || 'N/A'}</p>
+                <p><b>Rating:</b> ${d.rating || 'N/A'}</p>
+                <p><b>Release:</b> ${d.aired?.string || 'N/A'}</p>
+                <p><b>Schedule:</b> ${d.broadcast?.string || 'N/A'}</p>
+            `;
+        } else if (type === 'manga') {
+            additionalDetails = `
+                <p><b>Authors:</b> ${d.authors.map(a=>a.name).join(', ') || 'N/A'}</p>
+                <p><b>Published:</b> ${d.published?.string || 'N/A'}</p>
+                <p><b>Rating:</b> ${d.score || 'N/A'}</p>
+                <p><b>Release:</b> ${d.published?.from || 'N/A'}</p>
+                <p><b>Schedule:</b> ${d.published?.string || 'N/A'}</p>
+            `;
+        }
+
+        details.innerHTML = `
+        <h2>${d.title}</h2>
+        <img width='300' src='${d.images.jpg.image_url}'><br>
+        <p><b>Synopsis:</b> ${d.synopsis || 'No synopsis available.'}</p>
+        <p><b>Score:</b> ${d.score || 'N/A'}</p>
+        <p><b>Rank:</b> ${d.rank || 'N/A'}</p>
+        <p><b>Popularity:</b> ${d.popularity || 'N/A'}</p>
+        <p><b>Genres:</b> ${d.genres.map(g=>g.name).join(', ') || 'N/A'}</p>
+        <p><b>Source:</b> ${d.source || 'N/A'}</p>
+        
+        ${additionalDetails} <button onclick="openCharacters()">View Characters</button>
+        <br><br>
+
+        <a href='${d.url}' target='_blank'>View on MyAnimeList</a>`
+})
+
+// Character button
+
+function openCharacters(){
+    window.location = 'character.html';
+}
+
+// Back button
+
+function goBack(){
+    window.location = 'homepage.html'
+}
+</script>
+</body>
+</html>
